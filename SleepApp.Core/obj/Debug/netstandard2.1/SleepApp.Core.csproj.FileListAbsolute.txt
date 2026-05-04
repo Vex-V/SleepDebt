@@ -8,3 +8,4 @@ C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\bin\Debug\netstandard2.1\Sl
 C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\bin\Debug\netstandard2.1\SleepApp.Core.pdb
 C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.dll
 C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.pdb
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.sourcelink.json
