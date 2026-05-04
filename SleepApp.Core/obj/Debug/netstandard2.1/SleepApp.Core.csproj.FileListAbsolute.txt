@@ -1,0 +1,10 @@
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.csproj.AssemblyReference.cache
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.AssemblyInfoInputs.cache
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.AssemblyInfo.cs
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.csproj.CoreCompileInputs.cache
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\bin\Debug\netstandard2.1\SleepApp.Core.deps.json
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\bin\Debug\netstandard2.1\SleepApp.Core.dll
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\bin\Debug\netstandard2.1\SleepApp.Core.pdb
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.dll
+C:\Users\.a\codes\.vscode\C#\SleepDebt\SleepApp.Core\obj\Debug\netstandard2.1\SleepApp.Core.pdb

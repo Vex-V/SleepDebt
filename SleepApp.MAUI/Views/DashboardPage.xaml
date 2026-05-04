@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SleepApp.MAUI.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:vm="clr-namespace:SleepApp.MAUI.ViewModels"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Zone badge -->
+            <Frame
+                BackgroundColor="{Binding ZoneColor}"
+                CornerRadius="12"
+                Padding="12,6"
+                HorizontalOptions="Center">
+                <Label
+                    Text="{Binding ZoneLabelText}"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold" />
+            </Frame>
+
+            <!-- Debt display -->
+            <Label
+                Text="{Binding CurrentDebt, StringFormat='{0:F1} hrs debt'}"
+                FontSize="36"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <!-- Performance score -->
+            <Label
+                Text="{Binding PerformanceScore, StringFormat='Cognitive capacity: {0:F0}%'}"
+                FontSize="16"
+                HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,4" />
+
+            <!-- Sleep logger -->
+            <Label Text="Log tonight's sleep:" FontSize="16" />
+            <Slider
+                Minimum="3"
+                Maximum="12"
+                Value="{Binding TodayHours}"
+                ThumbColor="{StaticResource Primary}" />
+            <Label
+                Text="{Binding TodayHours, StringFormat='{0:F1} hours'}"
+                HorizontalOptions="Center" />
+
+            <Button
+                Text="Log Sleep"
+                Command="{Binding LogTodaySleepCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                CornerRadius="8" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="#D85A30"
+                FontSize="13"
+                IsVisible="{Binding ErrorMessage, Converter={toolkit:IsStringNotNullOrEmptyConverter}}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

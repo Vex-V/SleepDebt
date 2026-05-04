@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SleepApp.MAUI.Views.ProjectionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" />
+
+            <!-- Exam week card -->
+            <Frame BackgroundColor="#534AB7" CornerRadius="12" Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Exam Week Forecast" TextColor="White" FontSize="13" Opacity="0.8" />
+                    <Label
+                        Text="{Binding ExamWeekPerformance, StringFormat='{0:F0}% cognitive capacity'}"
+                        TextColor="White" FontSize="28" FontAttributes="Bold" />
+                    <Label Text="{Binding ExamZoneMessage}" TextColor="White" FontSize="13" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Zone breakdown -->
+            <Label Text="Semester Zone Distribution" FontSize="16" FontAttributes="Bold" />
+
+            <!-- Rested bar -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="80,*,50">
+                    <Label Grid.Column="0" Text="Rested" VerticalOptions="Center" />
+                    <ProgressBar Grid.Column="1" Progress="{Binding RestedFraction}"
+                                 ProgressColor="#1D9E75" VerticalOptions="Center" />
+                    <Label Grid.Column="2" Text="{Binding RestedPercent}"
+                           HorizontalOptions="End" VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Fatigued bar -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="80,*,50">
+                    <Label Grid.Column="0" Text="Fatigued" VerticalOptions="Center" />
+                    <ProgressBar Grid.Column="1" Progress="{Binding FatiguedFraction}"
+                                 ProgressColor="#EF9F27" VerticalOptions="Center" />
+                    <Label Grid.Column="2" Text="{Binding FatiguedPercent}"
+                           HorizontalOptions="End" VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Crashed bar -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="80,*,50">
+                    <Label Grid.Column="0" Text="Crashed" VerticalOptions="Center" />
+                    <ProgressBar Grid.Column="1" Progress="{Binding CrashedFraction}"
+                                 ProgressColor="#D85A30" VerticalOptions="Center" />
+                    <Label Grid.Column="2" Text="{Binding CrashedPercent}"
+                           HorizontalOptions="End" VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,4" />
+
+            <!-- Debt stats -->
+            <Label Text="Sleep Debt Forecast" FontSize="16" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Frame Grid.Column="0" CornerRadius="10" Padding="12">
+                    <VerticalStackLayout>
+                        <Label Text="Median peak" FontSize="12" Opacity="0.6" />
+                        <Label Text="{Binding MedianPeakDebt, StringFormat='{0:F1} hrs'}"
+                               FontSize="22" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Grid.Column="1" CornerRadius="10" Padding="12" BackgroundColor="#FFF0EC">
+                    <VerticalStackLayout>
+                        <Label Text="Worst case" FontSize="12" Opacity="0.6" />
+                        <Label Text="{Binding WorstCasePeakDebt, StringFormat='{0:F1} hrs'}"
+                               FontSize="22" FontAttributes="Bold" TextColor="#D85A30" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

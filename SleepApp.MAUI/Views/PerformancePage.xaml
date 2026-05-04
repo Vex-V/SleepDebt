@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SleepApp.MAUI.Views.PerformancePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:SleepApp.MAUI.ViewModels"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <!-- Score circle -->
+            <Frame
+                CornerRadius="80"
+                HeightRequest="160"
+                WidthRequest="160"
+                HorizontalOptions="Center"
+                BackgroundColor="{StaticResource Primary}">
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label
+                        Text="{Binding ScorePercent, StringFormat='{0:F0}%'}"
+                        FontSize="48"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalOptions="Center" />
+                    <Label
+                        Text="capacity"
+                        FontSize="13"
+                        TextColor="White"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label
+                Text="{Binding Interpretation}"
+                FontSize="18"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="{Binding CurrentDebt, StringFormat='Current debt: {0:F1} hrs'}"
+                FontSize="14"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="{Binding Zone}"
+                FontSize="14"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SleepApp.MAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:SleepApp.MAUI.Views"
+    Title="SleepApp">
+
+    <TabBar>
+        <ShellContent Title="Dashboard"   ContentTemplate="{DataTemplate views:DashboardPage}"  Route="DashboardPage" />
+        <ShellContent Title="Week Plan"   ContentTemplate="{DataTemplate views:WeekPlannerPage}" Route="WeekPlannerPage" />
+        <ShellContent Title="Projection"  ContentTemplate="{DataTemplate views:ProjectionPage}"  Route="ProjectionPage" />
+        <ShellContent Title="Recovery"    ContentTemplate="{DataTemplate views:RecoveryPage}"    Route="RecoveryPage" />
+        <ShellContent Title="Performance" ContentTemplate="{DataTemplate views:PerformancePage}" Route="PerformancePage" />
+    </TabBar>
+
+</Shell>

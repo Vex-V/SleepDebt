@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SleepApp.MAUI.Views.RecoveryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:vm="clr-namespace:SleepApp.MAUI.ViewModels"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Target recovery date:" FontSize="16" />
+            <DatePicker Date="{Binding TargetDate}" />
+
+            <Button
+                Text="Calculate Recovery Plan"
+                Command="{Binding CalculateCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                CornerRadius="8" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <!-- Result card — always visible, shows message after calc -->
+            <Frame CornerRadius="10" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="{Binding DailyTarget, StringFormat='Daily target: {0:F2} hrs/night'}"
+                        FontSize="20"
+                        FontAttributes="Bold" />
+                    <Label
+                        Text="{Binding DaysRemaining, StringFormat='Days remaining: {0}'}"
+                        FontSize="14" />
+                    <Label
+                        Text="{Binding ResultMessage}"
+                        FontSize="14"
+                        TextColor="#D85A30"
+                        IsVisible="{Binding IsAchievable, Converter={toolkit:InvertedBoolConverter}}" />
+                    <Label
+                        Text="{Binding ResultMessage}"
+                        FontSize="14"
+                        TextColor="#1D9E75"
+                        IsVisible="{Binding IsAchievable}" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

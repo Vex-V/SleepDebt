@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SleepApp.MAUI.Views.WeekPlannerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:SleepApp.MAUI.ViewModels"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Context toggles -->
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="8">
+                <Label Grid.Row="0" Grid.Column="0" Text="Exam days this week" VerticalOptions="Center" />
+                <Switch Grid.Row="0" Grid.Column="1" IsToggled="{Binding HasExamDays}" />
+                <Label Grid.Row="1" Grid.Column="0" Text="Early classes (before 9am)" VerticalOptions="Center" />
+                <Switch Grid.Row="1" Grid.Column="1" IsToggled="{Binding HasEarlyClasses}" />
+            </Grid>
+
+            <!-- Run button -->
+            <Button
+                Text="Optimise Schedule"
+                Command="{Binding RunOptimizerCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                CornerRadius="8" />
+
+            <ActivityIndicator IsRunning="{Binding IsOptimising}" IsVisible="{Binding IsOptimising}" />
+
+            <!-- 7-day result grid -->
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="4">
+                <Label Grid.Row="0" Grid.Column="0" Text="Mon" HorizontalOptions="Center" FontSize="12" />
+                <Label Grid.Row="0" Grid.Column="1" Text="Tue" HorizontalOptions="Center" FontSize="12" />
+                <Label Grid.Row="0" Grid.Column="2" Text="Wed" HorizontalOptions="Center" FontSize="12" />
+                <Label Grid.Row="0" Grid.Column="3" Text="Thu" HorizontalOptions="Center" FontSize="12" />
+                <Label Grid.Row="0" Grid.Column="4" Text="Fri" HorizontalOptions="Center" FontSize="12" />
+                <Label Grid.Row="0" Grid.Column="5" Text="Sat" HorizontalOptions="Center" FontSize="12" />
+                <Label Grid.Row="0" Grid.Column="6" Text="Sun" HorizontalOptions="Center" FontSize="12" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding SuggestedHours[0], StringFormat='{0:F1}h'}" HorizontalOptions="Center" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding SuggestedHours[1], StringFormat='{0:F1}h'}" HorizontalOptions="Center" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="2" Text="{Binding SuggestedHours[2], StringFormat='{0:F1}h'}" HorizontalOptions="Center" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="3" Text="{Binding SuggestedHours[3], StringFormat='{0:F1}h'}" HorizontalOptions="Center" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="4" Text="{Binding SuggestedHours[4], StringFormat='{0:F1}h'}" HorizontalOptions="Center" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="5" Text="{Binding SuggestedHours[5], StringFormat='{0:F1}h'}" HorizontalOptions="Center" FontAttributes="Bold" />
+                <Label Grid.Row="1" Grid.Column="6" Text="{Binding SuggestedHours[6], StringFormat='{0:F1}h'}" HorizontalOptions="Center" FontAttributes="Bold" />
+            </Grid>
+
+            <Button
+                Text="Save Template"
+                Command="{Binding SaveTemplateCommand}"
+                CornerRadius="8" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
